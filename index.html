@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn trắc nghiệm MS Word và Excel – Bài 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1c2733;--mute:#5c6b7a;--line:#d5dde6;--word:#2b579a;--word-bg:#e6edf8;--ok:#217346;--ok-bg:#e3f3ea;--bad:#b3261e;--bad-bg:#fbe9e7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171f;--card:#18222c;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;--word:#7aa2e3;--word-bg:#1d2d45;--ok:#5cc58a;--ok-bg:#16301f;--bad:#f2837b;--bad-bg:#3a1b19}}
+:root[data-theme="dark"]{--bg:#10171f;--card:#18222c;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;--word:#7aa2e3;--word-bg:#1d2d45;--ok:#5cc58a;--ok-bg:#16301f;--bad:#f2837b;--bad-bg:#3a1b19}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.35rem;line-height:1.3;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.stats div{padding:12px 4px;text-align:center;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:1.25rem;line-height:1.2}
+.stats span{font-size:.72rem;color:var(--mute)}
+#sOk b{color:var(--ok)}#sBad b{color:var(--bad)}
+@media (max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.stats div{border-top:1px solid var(--line)}.stats div:nth-child(-n+3){border-top:0}.stats div:nth-child(4){border-left:0}}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:var(--word);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:500;margin-top:10px}
+:root:not([data-theme="light"]) .btn{color:#fff}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--word);outline-offset:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:4px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--word);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.88rem}
+.timer{font-weight:700;color:var(--word);font-variant-numeric:tabular-nums}.timer.low{color:var(--bad)}
+.q{font-size:1.1rem;font-weight:500;margin:0 0 16px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.opt em{font-style:normal;font-weight:700;color:var(--word);min-width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad em{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin:6px 0 0;padding:12px 14px;border-radius:10px;font-weight:500}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.score{font-size:3rem;font-weight:700;line-height:1.1;margin:8px 0 0;color:var(--word)}
+.wrong{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.wrong p{margin:0 0 6px;white-space:pre-wrap}.wrong .y{color:var(--bad)}.wrong .r{color:var(--ok);font-weight:500}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Ôn trắc nghiệm MS Word và Excel – Bài 5</h1>
+<p class="sub">Chọn đáp án để biết đúng hay sai ngay. Thứ tự câu hỏi đảo ngẫu nhiên mỗi lần làm.</p>
+
+<section id="home">
+  <div class="stats">
+    <div><b id="sDone">0</b><span>Đã làm</span></div>
+    <div id="sOk"><b>0</b><span>Đúng</span></div>
+    <div id="sBad"><b>0</b><span>Sai</span></div>
+    <div><b id="sRate">0%</b><span>Tỷ lệ đúng</span></div>
+    <div><b id="sBest">–</b><span>Điểm cao nhất</span></div>
+  </div>
+  <p class="sub" id="count" style="margin-top:14px"></p>
+  <button class="btn" id="start">Bắt đầu làm bài</button>
+  <button class="btn ghost" id="reset">Xóa thống kê</button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="meta"><span id="pos"></span><span id="timer" class="timer"></span><span id="live"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <p class="q" id="qText"></p>
+  <div id="opts"></div>
+  <p class="fb" id="fb" hidden></p>
+  <button class="btn" id="next" hidden>Câu tiếp theo</button>
+</section>
+
+<section id="end" hidden>
+  <p class="sub" style="margin:0">Kết quả lần làm này</p>
+  <p class="score" id="eScore"></p>
+  <p class="sub" id="eDetail"></p>
+  <div id="eWrong"></div>
+  <button class="btn" id="again">Làm lại</button>
+  <button class="btn ghost" id="toHome">Về trang đầu</button>
+</section>
+</main>
+
+<script>
+// Mỗi câu: {q:"Nội dung", o:["A","B","C","D"], a:chỉ số đáp án đúng (0=A, 1=B, 2=C, 3=D)}
+var QUESTIONS = [
+{q:"Giả sử bảng tính MS-Excel có đủ các trường dữ liệu cần thiết như: Ngày sinh, Giới tính, Địa phương, Chức vụ, Điểm các môn... thì tình huống nào sau đây không cần đến Advanced Filter mà có thể sử dụng AutoFilter để thực hiện",o:["Lọc cá nhân có ngày sinh nhật trong tháng 3", "Lọc cá nhân Nữ ở Đồng Nai hoặc Nam ở Vũng Tàu", "Lọc cá nhân đang giữ chức Giám đốc hoặc Nữ đang giữ chức trưởng phòng có trình độ Cao đẳng", "Lọc cá nhân có điểm môn Tin học dưới 5"],a:3},
+{q:"Khi xác lập thuộc tính fill cho đối tượng shape trong MS-Word, không thể tùy chỉnh độ trong suốt (transparent) đối với",o:["Màu đồng nhất (solid color)", "Màu chuyển sắc (gradient color)", "Mẫu texture", "Mẫu pattern"],a:3},
+{q:"Với MS-Excel, khi biểu đồ (Chart) đã được tạo thì không thể",o:["Thay đổi phạm vi dữ liệu cho biểu đồ", "Chuyển đổi kiểu biểu đồ", "Chỉnh sửa bố cục của biểu đồ", "Xóa biểu đồ bằng cách xóa dữ liệu"],a:3},
+{q:"Muốn bật / tắt chức năng Filter trong MS-Excel thì có thể sử dụng tổ hợp phím",o:["Ctrl+L", "Ctrl+Shift+L", "Ctrl+Alt+L", "Alt+Shift+L"],a:1},
+{q:"Với MS-Excel, có thể bố trí các tên field vào mấy khu vực trong vùng PivotTable Fields List để hình thành bố cục của Pivot Table",o:["2", "3", "4", "Trên 4"],a:2},
+{q:"Với MS-Excel, không thể mở Selection Pane từ tab",o:["Home", "Page Layout", "View", "Format"],a:2},
+{q:"Khi sử dụng lệnh Edit Points để trực tiếp chỉnh dạng Shape trong MS-Word, nếu right-click tại 1 Point thì trình đơn ngữ cảnh (Context Menu) sẽ liệt kê bao nhiêu mục chọn",o:["4", "5", "6", "Trên 6"],a:3},
+{q:"Với xác lập \"Align Selected Objects\", muốn áp dụng được những lệnh Align cho các dạng đối tượng đồ họa trong MS-Word thì phải chọn ít nhất bao nhiêu đối tượng",o:["1", "2", "3", "Trên 3"],a:1},
+{q:"Không thể tạo biểu đồ (Chart) trong MS-Excel bằng cách sử dụng",o:["Tab Insert", "Trình đơn ngữ cảnh (Context Menu – Right-click để mở)", "Phím F11", "Tổ hợp phím Alt+F1"],a:1},
+{q:"Về việc sử dụng lệnh Edit Points để trực tiếp chỉnh dạng Shape trong MS-Word thì phát biểu nào sau đây là sai",o:["Có thể bổ sung, xóa hoặc chỉnh vị trí Point", "Có thể chuyển đổi giữa các thuộc tính Point (Smooth Point, Straight Point, Corner Point)", "Không thể chuyển đổi path kín (Close Path) thành hở (Open Path) hoặc ngược lại", "Không thể xử lý để Shape còn dưới 2 point"],a:2},
+{q:"Muốn sử dụng chức năng Table of Contents để tạo bảng mục lục cho tài liệu MS-Word thì",o:["Phải định nghĩa các Styles", "Phải định nghĩa các Multilevel List", "Phải xác định phân cấp (Level) cho các đoạn văn muốn đưa vào mục lục", "Phải chèn Caption cho các nội dung muốn đưa vào mục lục"],a:2},
+{q:"Với MS-Word, các đối tượng muốn được liệt kê trong cùng 1 bảng danh mục (Table of Figures) thì phải được đánh dấu chèn Caption và phải",o:["Cùng 1 loại đối tượng", "Được xếp cùng 1 Label", "Được xếp cùng 1 Level", "Được gán cùng 1 Style"],a:1},
+{q:"Với MS-Excel, muốn minh họa bằng hình ảnh cho số liệu dạng % thì có thể sử dụng biểu đồ (Chart) kiểu nào là hợp lý nhất",o:["Column", "Area", "Line", "Pie"],a:3},
+{q:"Phát biểu nào sau đây là sai về Pivot Table trong MS-Excel",o:["Là công cụ dùng để tổng hợp, lọc, phân tích dữ liệu theo nhiều cách khác nhau", "Thao tác tiện lợi, hầu hết chỉ là kéo thả và chọn", "Có thể chèn vào 1 vùng trống của Worksheet chứa dữ liệu hoặc 1 Worksheet mới", "Pivot Table chỉ tính tổng giá trị dữ liệu"],a:3},
+{q:"Với MS-Word, tổ hợp phím Alt+Shift+T có chức năng chèn vào tài liệu giờ-phút-giây",o:["Hiện tại", "Đang thiết lập trong máy", "Khi save tài liệu lần cuối", "Khi mở tài liệu"],a:1},
+{q:"Với chức năng Advanced Filter trong MS-Excel, muốn xuất kết quả lọc sang vùng khác thì cần tạo vùng chứa tên các tiêu đề cột xếp trên cùng 1 hàng và vùng này phải có",o:["Đủ các tiêu đề cột giống vùng dữ liệu nguồn", "Thứ tự các tiêu đề cột giống vùng dữ liệu nguồn", "Định dạng các tiêu đề cột giống vùng dữ liệu nguồn", "Các tiêu đề cột xếp liền kề nhau"],a:3},
+{q:"Với xác lập \"Align Selected Objects\", muốn áp dụng được những lệnh Distribute cho các dạng đối tượng đồ họa trong MS-Word thì phải chọn ít nhất bao nhiêu đối tượng",o:["1", "2", "3", "Trên 3"],a:2},
+{q:"Với đối tượng Picture trong MS-Word thì không thể tùy chỉnh",o:["Màu (color)", "Độ trong suốt (transparency)", "Độ nét (sharpness)", "Độ sáng (brightness)"],a:1},
+{q:"Khi sử dụng lệnh Edit Points để trực tiếp chỉnh dạng Shape trong MS-Excel, muốn xóa Point thì có thể click tại Point này kết hợp với đè giữ phím",o:["Shift", "Alt", "Ctrl", "Space bar"],a:2},
+{q:"Với MS-Excel, muốn tạo Pivot Table thì chọn lệnh từ tab",o:["Home", "Insert", "Formulas", "Data"],a:1},
+{q:"Với chức năng Edit Shape trong MS-Excel, ngoài việc trực tiếp chỉnh dạng Shape bằng lệnh Edit Points còn có thể",o:["Áp dụng hiệu ứng cho Shape", "Chuyển đổi dạng Shape", "Chuyển Shape thành Picture", "Chuyển Shape thành SmartArt"],a:1},
+{q:"Với xác lập \"Align to Page\" hoặc \"Align to Margin\", muốn áp dụng được những lệnh Distribute cho các dạng đối tượng đồ họa trong MS-Word thì phải chọn ít nhất bao nhiêu đối tượng",o:["1", "2", "3", "Trên 3"],a:0},
+{q:"Khi chỉnh size cho đa số các loại đối tượng trong MS-Word, muốn kích cỡ luôn co giãn đối xứng qua tâm thì có thể drag các núm chỉnh kết hợp với đè giữ phím",o:["Ctrl", "Alt", "Shift", "Space bar"],a:0},
+{q:"Muốn sắp xếp dữ liệu trong bảng tính MS-Excel thì có thể chọn lệnh từ tab",o:["Formulas", "Data", "Review", "View"],a:1},
+{q:"MS-Excel cho sử dụng bao nhiêu trường làm các cấp tiêu chí sắp xếp dữ liệu",o:["Tối đa là 2", "Tối đa là 3", "Tối đa là 4", "Tất cả các trường trong vùng dữ liệu"],a:3},
+{q:"Với chức năng Advanced Filter trong MS-Excel, muốn xuất kết quả lọc sang Worksheet khác thì chuẩn bị vùng xuất, tiêu chí lọc và thao tác kế tiếp là",o:["Đặt con trỏ ô trong vùng dữ liệu nguồn", "Chọn vùng dữ liệu nguồn", "Mở hộp thoại Advanced Filter", "Kích hoạt Worksheet đích trước khi mở hộp thoại Advanced Filter"],a:3},
+{q:"Muốn hiện / ẩn Field code trong MS-Word thì có thể nhấn",o:["F9", "Ctrl+F9", "Alt+F9", "Shift+F9"],a:2},
+{q:"Khi sử dụng lệnh Edit Points để trực tiếp chỉnh dạng Shape trong MS-Word, muốn xóa Point thì có thể click tại Point này kết hợp với đè giữ phím",o:["Shift", "Alt", "Ctrl", "Space bar"],a:2},
+{q:"Khi sử dụng lệnh Edit Points để trực tiếp chỉnh dạng Shape trong MS-Word, muốn bổ sung Point thì có thể click trên đường biên của Shape tại vị trí muốn bổ sung kết hợp với đè giữ phím",o:["Shift", "Alt", "Ctrl", "Space bar"],a:2},
+{q:"Với xác lập \"Align to Page\" hoặc \"Align to Margin\", muốn áp dụng được những lệnh Align cho các dạng đối tượng đồ họa trong MS-Word thì phải chọn ít nhất bao nhiêu đối tượng",o:["1", "2", "3", "Trên 3"],a:0},
+{q:"Với MS-Excel, trường hợp nào sau đây không thể làm hình ảnh trong suốt 1 số vùng hoặc toàn bộ",o:["Sử dụng nút Remove Background", "Sử dụng lệnh Set Transparent Color", "Sử dụng hình ảnh làm nền cho worksheet", "Sử dụng hình ảnh làm thuộc tính fill cho các shape"],a:2},
+{q:"Có thể tự động tạo bảng danh mục (Table of Figures) cho các loại đối tượng trong tài liệu MS-Word bằng cách truy cập tab",o:["Home", "Insert", "Page Layout (hoặc Layout)", "References"],a:3},
+{q:"Với MS-Excel, có thể chèn các dạng đối tượng đồ họa khi truy cập vào tab",o:["Home", "Insert", "Page Layout", "View"],a:1},
+{q:"Với MS-Word, muốn chèn cặp ngoặc { } để tự khai báo 1 field thì có thể nhấn",o:["F9", "Ctrl+F9", "Alt+F9", "Shift+F9"],a:1},
+{q:"Với MS-Excel, muốn xuất kết quả lọc ra vùng khác thì trong hộp thoại Advanced Filter cần thực hiện ít nhất mấy khai báo",o:["1", "2", "3", "Trên 3"],a:2},
+{q:"Phát biểu nào sau đây là không đúng về biểu đồ (Chart) trong MS-Excel",o:["Là công cụ dùng để minh họa số liệu bằng hình vẽ", "Dữ liệu để tạo mỗi biểu đồ phải được bố trí trong cùng 1 Worksheet", "Có nhiều kiểu để giúp minh họa số liệu theo nhiều cách, hỗ trợ đắc lực cho các tình huống phân tích.", "Có thể kết hợp nhiều kiểu biểu đồ trong cùng 1 khung hình"],a:1},
+{q:"Với MS-Word, có thể chèn Footnote / Endnote bằng cách truy cập tab",o:["Home", "Insert", "Page Layout (hoặc Layout)", "References"],a:3},
+{q:"Với chức năng Edit Shape trong MS-Word, ngoài việc trực tiếp chỉnh dạng Shape bằng lệnh Edit Points còn có thể",o:["Áp dụng hiệu ứng cho Shape", "Chuyển đổi dạng Shape", "Chuyển Shape thành Picture", "Chuyển Shape thành SmartArt"],a:1},
+{q:"Với MS-Word, có thể chèn hoặc loại bỏ trang bìa (Cover Page) cho tài liệu bằng cách truy cập tab",o:["Home", "Insert", "Page Layout (hoặc Layout)", "References"],a:1},
+{q:"Với MS-Excel, không thể áp dụng chức năng Filter bằng cách truy cập từ",o:["Trình đơn ngữ cảnh (Context Menu – Right-click để mở)", "Tab Home", "Tab Data", "Tab Review"],a:3},
+{q:"Selection Pane trong MS-Excel không hỗ trợ",o:["Chọn 1 hoặc nhiều đối tượng đồ họa", "Cho ẩn / hiện các đối tượng đồ họa", "Cho ẩn / hiện dữ liệu trong các ô", "Chỉnh trật tự xếp chồng giữa các đối tượng đồ họa"],a:2},
+{q:"Với MS-Excel, không thể chọn lệnh Sort A to Z hoặc Sort Z to A từ",o:["Trình đơn ngữ cảnh (Context Menu – Right-click để mở)", "Tab Home", "Tab Data", "Tab Review"],a:3},
+{q:"Chức năng Advanced Filter trong MS-Excel không thể xuất kết quả lọc ra",o:["Vùng khác trong Worksheet hiện hành", "Worksheet khác trong cùng Workbook", "Worksheet trong Workbook khác đang mở", "Worksheet trong file .xlsx bất kỳ"],a:3},
+{q:"Với MS-Word, trường hợp nào sau đây không thể làm hình ảnh trong suốt 1 số vùng hoặc toàn bộ",o:["Sử dụng nút Remove Background", "Sử dụng lệnh Set Transparent Color", "Sử dụng hình ảnh làm nền trang tài liệu", "Sử dụng hình ảnh làm thuộc tính fill cho các shape"],a:2},
+{q:"MS-Word không cho sử dụng chức năng Edit Shape (thuộc tab Format) khi chọn loại shape nào sau đây",o:["Text Box", "Các loại Connector (đường nối)", "Các loại Brace, Bracket (ngoặc)", "Các loại Shape khác"],a:1},
+{q:"Với MS-Word, tab Format sẽ có nút Remove Background khi loại đối tượng nào được chọn",o:["SmartArt", "Shape", "Text Box", "Picture"],a:3},
+{q:"Với MS-Word, không thể bố trí Text theo hướng dọc trong",o:["Ô của Table", "Đối tượng Shape / Text Box", "Các shape trong SmartArt", "Trang tài liệu"],a:3},
+{q:"Khi sử dụng lệnh Edit Points để trực tiếp chỉnh dạng Shape trong MS-Excel, muốn bổ sung Point thì có thể click trên đường biên của Shape tại vị trí muốn bổ sung kết hợp với đè giữ phím",o:["Shift", "Alt", "Ctrl", "Space bar"],a:2},
+{q:"MS-Excel không cho sử dụng chức năng Edit Shape (thuộc tab Format) khi chọn loại shape nào sau đây",o:["Text Box", "Các loại Connector (đường nối)", "Các loại Brace, Bracket (ngoặc)", "Các loại Shape khác"],a:1},
+{q:"Với đối tượng Picture trong MS-Excel thì không thể tùy chỉnh",o:["Màu (color)", "Độ trong suốt (Transparency)", "Độ nét (sharpness)", "Độ sáng (brightness)"],a:1},
+{q:"Khi chọn đối tượng đồ họa trong MS-Word thì nút chức năng Wrap Text liệt kê bao nhiêu mục chọn",o:["4", "5", "6", "Trên 6"],a:3},
+{q:"Với MS-Excel, muốn loại bỏ tất cả các thiết lập về xác nhận dữ liệu (Data Validation) thì có thể chọn toàn bộ bảng tính rồi",o:["Nhấn phím Delete", "Mở hộp thoại Data Validation và chọn Clear All", "Chọn mục lệnh Clear Validation Circles (lần lượt nhấn các phím Alt,A,V,R)", "Right-click vào bảng tính và chọn Clear Contents"],a:1},
+{q:"Với đối tượng Picture trong MS-Word thì không thể",o:["Xén bớt (crop) phạm vi", "Làm trong suốt 1 số vùng màu", "Áp dụng các hiệu ứng Artistic Effects, Shadow, Reflection, Glow, Soft Edges...", "Làm khung chứa để nhập text"],a:3},
+{q:"Với MS-Word, muốn tạo siêu liên kết (Hyperlink) cho nội dung text hoặc đối tượng được chọn thì có thể sử dụng tổ hợp phím",o:["Ctrl+I", "Ctrl+H", "Ctrl+L", "Ctrl+K"],a:3},
+{q:"Với MS-Word, có thể tùy chọn kiểu Wrap Text cho đối tượng khi truy cập tab",o:["References", "Review", "View", "Format"],a:3},
+{q:"Với đối tượng Picture trong MS-Excel thì không thể",o:["Xén bớt (crop) phạm vi", "Làm trong suốt 1 số vùng màu", "Áp dụng các hiệu ứng Artistic Effects, Shadow, Reflection, Glow, Soft Edges...", "Làm khung chứa để nhập text"],a:3},
+{q:"Có thể tự động tạo bảng mục lục (Table of Contents) cho tài liệu MS-Word bằng cách truy cập tab",o:["Home", "Insert", "Page Layout (hoặc Layout)", "References"],a:3},
+{q:"Với MS-Excel, tab Format sẽ có nút Remove Background khi loại đối tượng nào được chọn",o:["Chart", "Shape", "Text Box", "Picture"],a:3},
+{q:"Với MS-Word, khi đối tượng được xác lập kiểu Wrap Text là \"In Line with Text\" thì có thể",o:["Chọn nhiều đối tượng", "Xoay, chỉnh kích cỡ, vị trí", "Tùy chọn cho ẩn / hiện", "Sử dụng các lệnh Align thuộc tab Format"],a:1},
+{q:"Với MS-Excel, muốn sử dụng 1 file hình ảnh để làm nền cho worksheet hiện hành thì chọn nút Background từ tab",o:["Home", "Insert", "Page Layout", "View"],a:2}
+];
+
+var KEY = "ms-we-bai5-stats";
+var L = ["A","B","C","D"];
+var st = load();
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.done==="number")return s}catch(e){}
+  return {done:0,ok:0,bad:0,best:null};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function show(id){["home","quiz","end"].forEach(function(s){$(s).hidden=(s!==id)})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+
+function renderHome(){
+  $("sDone").textContent=st.done;
+  $("sOk").firstChild.textContent=st.ok;
+  $("sBad").firstChild.textContent=st.bad;
+  $("sRate").textContent=st.done?Math.round(st.ok*100/st.done)+"%":"0%";
+  $("sBest").textContent=st.best==null?"–":fmt(st.best)+"/10";
+  var n=QUESTIONS.length;
+  $("count").textContent=n?"Hiện có "+n+" câu hỏi. Thời gian làm bài: 60 phút.":"";
+  $("start").hidden=!n;
+  var old=document.querySelector(".empty");if(old)old.remove();
+  if(!n){var d=document.createElement("div");d.className="empty";d.textContent="Chưa có câu hỏi nào. Hãy thêm câu hỏi vào trang.";$("count").after(d)}
+  show("home");
+}
+
+var order,idx,right,wrongs,locked,tId=null,endAt=0,timedOut=false,LIMIT=60*60;
+function pad(n){return n<10?"0"+n:""+n}
+function stopTimer(){if(tId){clearInterval(tId);tId=null}}
+function tick(){
+  var s=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  var el=$("timer");el.textContent="Còn lại "+pad(Math.floor(s/60))+":"+pad(s%60);
+  el.className="timer"+(s<=300?" low":"");
+  if(s<=0){timedOut=true;finish()}
+}
+function startTimer(){stopTimer();endAt=Date.now()+LIMIT*1000;tick();tId=setInterval(tick,500)}
+function begin(){
+  order=shuffle(QUESTIONS);idx=0;right=0;wrongs=[];timedOut=false;startTimer();
+  show("quiz");ask();
+}
+function ask(){
+  var q=order[idx];locked=false;
+  $("pos").textContent="Câu "+(idx+1)+"/"+order.length;
+  $("live").textContent="Đúng: "+right;
+  $("prog").style.width=(idx*100/order.length)+"%";
+  $("qText").textContent=q.q;
+  $("fb").hidden=true;$("next").hidden=true;
+  var box=$("opts");box.innerHTML="";
+  q.o.forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var e=document.createElement("em");e.textContent=L[i];
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(e);b.appendChild(s);
+    b.onclick=function(){pick(i)};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function pick(i){
+  if(locked)return;locked=true;
+  var q=order[idx],bs=$("opts").children,good=(i===q.a);
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true}
+  bs[q.a].classList.add("ok");
+  if(!good)bs[i].classList.add("bad");
+  st.done++;if(good){st.ok++;right++}else{st.bad++;wrongs.push({q:q,pick:i})}
+  save();
+  var fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"ok":"bad");
+  fb.textContent=good?"Đúng rồi!":"Sai. Đáp án đúng là "+L[q.a]+". "+q.o[q.a];
+  $("live").textContent="Đúng: "+right;
+  var nx=$("next");nx.hidden=false;
+  nx.textContent=(idx===order.length-1)?"Xem kết quả":"Câu tiếp theo";
+  nx.focus({preventScroll:true});
+}
+function finish(){
+  stopTimer();
+  var score=right*10/order.length;
+  if(st.best==null||score>st.best)st.best=score;
+  save();
+  $("eScore").textContent=fmt(score)+"/10";
+  $("eDetail").textContent="Đúng "+right+"/"+order.length+" câu"+(st.best===score?" – điểm cao nhất của bạn":" – điểm cao nhất: "+fmt(st.best)+"/10");
+  var un=order.length-right-wrongs.length;
+  if(timedOut||un>0)$("eDetail").textContent=(timedOut?"Hết giờ! ":"")+(un>0?"Chưa làm "+un+" câu. ":"")+$("eDetail").textContent;
+  var w=$("eWrong");w.innerHTML="";
+  if(!wrongs.length){var p=document.createElement("p");p.textContent="Bạn trả lời đúng tất cả các câu.";w.appendChild(p)}
+  else{
+    var h=document.createElement("h2");h.style.fontSize="1.05rem";h.textContent="Các câu làm sai ("+wrongs.length+")";w.appendChild(h);
+    wrongs.forEach(function(x){
+      var d=document.createElement("div");d.className="wrong";
+      var a=document.createElement("p");a.textContent=x.q.q;
+      var b=document.createElement("p");b.className="y";b.textContent="Bạn chọn: "+L[x.pick]+". "+x.q.o[x.pick];
+      var c=document.createElement("p");c.className="r";c.textContent="Đáp án đúng: "+L[x.q.a]+". "+x.q.o[x.q.a];
+      d.appendChild(a);d.appendChild(b);d.appendChild(c);w.appendChild(d);
+    });
+  }
+  show("end");window.scrollTo(0,0);
+}
+$("start").onclick=begin;
+$("again").onclick=begin;
+$("toHome").onclick=renderHome;
+$("next").onclick=function(){idx++;if(idx>=order.length)finish();else ask()};
+$("reset").onclick=function(){
+  if(confirm("Xóa toàn bộ thống kê đã lưu trên trình duyệt này?")){st={done:0,ok:0,bad:0,best:null};save();renderHome()}
+};
+renderHome();
+</script>
+</body>
+</html>
